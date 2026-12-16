@@ -88,7 +88,7 @@ function seg(box,cb){var bs=box.querySelectorAll('.seg button[data-v]');bs.forEa
   parity();
 })();
 
-/* ---------- career timeline ---------- */
+/* ---------- career timeline (gantt rows) ---------- */
 (function(){
   var host=document.getElementById('timeline');if(!host)return;
   var items=[
@@ -106,33 +106,33 @@ function seg(box,cb){var bs=box.querySelectorAll('.seg button[data-v]');bs.forEa
     ['Projects','Cohesive Energy Prediction (extension)','2026-12','now','p-cohesive'],
     ['Projects','Semiconductor Fab Fault Detection','2026-12','now','p-secom']
   ];
-  var start=2023+2/12,end=2027+1/12;
-  function v(s){if(s==='now')return 2026+12/12;var p=s.split('-');return +p[0]+(+p[1]-1)/12}
-  function vEnd(s){return s==='now'?end-0.02:v(s)+1/12}
+  var start=2023+2/12,end=2027+1/12,NOW=2026+11.5/12;
+  function v(s){if(s==='now')return NOW;var p=s.split('-');return +p[0]+(+p[1]-1)/12}
+  function vEnd(s){return s==='now'?NOW:v(s)+1/12}
   function pct(x){return ((x-start)/(end-start)*100).toFixed(3)+'%'}
   var M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   function lab(s){if(s==='now')return 'Present';var p=s.split('-');return M[+p[1]-1]+' '+p[0]}
-  var groups={};items.forEach(function(it){(groups[it[0]]=groups[it[0]]||[]).push(it)});
-  var html='<div class="tl-axis">';for(var y=2024;y<=2026;y++)html+='<span style="left:'+pct(y)+'">'+y+'</span>';html+='</div>';
-  ['Research','Industry','Projects'].forEach(function(gname){
-    var lanes=[];groups[gname].sort(function(a,b){return v(a[2])-v(b[2])}).forEach(function(it){
-      var s=v(it[2]),e=vEnd(it[3]),L=0;while(lanes[L]!=null&&lanes[L]>s+.001)L++;lanes[L]=e;it.lane=L;it.s=s;it.e=e});
-    html+='<div class="tl-group"><div class="tl-name">'+gname+'</div><div class="tl-lanes" style="height:'+(lanes.length*1.9)+'rem">';
-    for(var yy=2024;yy<=2026;yy++)html+='<i class="tl-grid" style="left:'+pct(yy)+'"></i>';
-    groups[gname].forEach(function(it){
-      var now=it[3]==='now';
-      html+='<button type="button" class="tl-bar '+gname.toLowerCase()+(now?' now':'')+'" data-go="'+it[4]+'" style="left:'+pct(it.s)+';width:calc('+pct(it.e)+' - '+pct(it.s)+');top:'+(it.lane*1.9)+'rem" aria-label="'+it[1]+', '+lab(it[2])+' to '+lab(it[3])+'"><span>'+it[1]+'</span><em>'+lab(it[2])+' – '+lab(it[3])+'</em></button>';
+  var groups={Research:[],Industry:[],Projects:[]};items.forEach(function(it){groups[it[0]].push(it)});
+  var axis='';for(var y=2023;y<=2026;y++){var a0=Math.max(start,y),a1=Math.min(end,y+1);axis+='<span class="gy'+(y%2?' odd':'')+'" style="left:'+pct(a0)+';width:calc('+pct(a1)+' - '+pct(a0)+')"><b>'+y+'</b></span>'}
+  var html='<div class="gt-head"><div class="gt-lcol"></div><div class="gt-track gt-axis">'+axis+'<i class="gt-today" style="left:'+pct(NOW)+'"><em>Today</em></i></div></div>';
+  ['Research','Industry','Projects'].forEach(function(g){
+    var list=groups[g].slice().sort(function(a,b){return v(b[2])-v(a[2])});
+    html+='<div class="gt-group g-'+g.toLowerCase()+'"><div class="gt-gname"><span class="sw"></span>'+g+'<small>'+list.length+'</small></div>';
+    list.forEach(function(it){
+      var s0=v(it[2]),s1=vEnd(it[3]),now=it[3]==='now';
+      html+='<button type="button" class="gt-row" data-go="'+it[4]+'" aria-label="'+it[1]+', '+lab(it[2])+' to '+lab(it[3])+'">'+
+        '<span class="gt-lcol"><span class="gt-name">'+it[1]+'</span><span class="gt-date">'+lab(it[2])+' – '+lab(it[3])+'</span></span>'+
+        '<span class="gt-track">'+axis.replace(/<b>\d+<\/b>/g,'')+'<i class="gt-today" style="left:'+pct(NOW)+'"></i>'+
+        '<span class="gt-bar'+(now?' now':'')+'" style="left:'+pct(s0)+';width:max(10px,calc('+pct(s1)+' - '+pct(s0)+'))"></span></span></button>';
     });
-    html+='</div></div>';
+    html+='</div>';
   });
   host.innerHTML=html;
-  function fit(){host.querySelectorAll('.tl-bar').forEach(function(b){var s=b.querySelector('span');b.classList.toggle('narrow',b.clientWidth<44)})}
-  fit();addEventListener('resize',fit);addEventListener('os:layout',function(){requestAnimationFrame(fit)});host.scrollLeft=host.scrollWidth;
   var cap=document.getElementById('tl-cap'),def=cap.textContent;
-  function sh(e){var b=e.target.closest('.tl-bar');cap.textContent=b?b.getAttribute('aria-label'):def}
+  function sh(e){var b=e.target.closest('.gt-row');cap.textContent=b?b.getAttribute('aria-label'):def}
   host.addEventListener('pointerover',sh);host.addEventListener('focusin',sh);
   host.addEventListener('pointerleave',function(){cap.textContent=def});
-  host.addEventListener('click',function(e){var b=e.target.closest('.tl-bar');if(!b)return;var t=document.getElementById(b.dataset.go);if(!t)return;
+  host.addEventListener('click',function(e){var b=e.target.closest('.gt-row');if(!b)return;var t=document.getElementById(b.dataset.go);if(!t)return;
     if(t.classList.contains('card')&&t.hidden){var all=document.querySelector('.filters button[data-f="all"]');if(all)all.click()}
     if(window.OS)OS.reveal(t);
     t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});

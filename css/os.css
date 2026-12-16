@@ -310,3 +310,37 @@ h3{font-family:var(--display);letter-spacing:-.01em}
 .desk-icon{width:124px!important}
 .desk-icon .lbl{-webkit-line-clamp:unset!important;display:block!important;overflow:visible!important;background:rgba(10,14,28,.35);border-radius:5px;padding:2px 6px}
 @media (max-width:1179px) and (min-width:761px){.desk-icons{display:none}}
+
+/* ===== Experience timeline: gantt rows ===== */
+.tl{padding:0!important;margin:0 0 .5rem;border:1px solid var(--line);border-radius:14px;background:var(--bg2);overflow:hidden!important}
+.tl>*{min-width:0!important}
+.g-research{--gc:var(--dot)}.g-industry{--gc:var(--glow)}.g-projects{--gc:#9b7bff}
+.gt-head,.gt-row{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);align-items:center}
+.gt-head{height:34px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--ink) 4%,var(--bg2))}
+.gt-track{position:relative;height:100%;display:block}
+.gy{position:absolute;top:0;bottom:0;border-left:1px solid var(--line)}
+.gy.odd{background:color-mix(in srgb,var(--ink) 3.5%,transparent)}
+.gy b{position:absolute;left:6px;top:50%;transform:translateY(-50%);font:600 .78rem var(--body);color:var(--mute);font-variant-numeric:tabular-nums}
+.gt-today{position:absolute;top:0;bottom:0;width:0;border-left:1.5px dashed color-mix(in srgb,var(--dot) 80%,transparent);z-index:1}
+.gt-today em{position:absolute;top:50%;right:4px;transform:translateY(-50%);font:600 .68rem var(--body);font-style:normal;color:var(--dot);white-space:nowrap}
+.gt-gname{display:flex;align-items:center;gap:.5rem;padding:.55rem .9rem .35rem;font:600 .8rem var(--body);color:var(--mute);border-top:1px solid var(--line)}
+.gt-group:first-of-type .gt-gname{border-top:0}
+.gt-gname .sw{width:10px;height:10px;border-radius:3px;background:var(--gc)}
+.gt-gname small{font-size:.72rem;padding:0 .45rem;border-radius:99px;background:color-mix(in srgb,var(--gc) 18%,transparent);color:var(--ink)}
+.gt-row{width:100%;min-height:42px;padding:0;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.gt-row:hover,.gt-row:focus-visible{background:color-mix(in srgb,var(--gc) 10%,transparent);outline:none}
+.gt-row:focus-visible .gt-name{text-decoration:underline}
+.gt-lcol{display:flex;flex-direction:column;justify-content:center;min-width:0;padding:.35rem .9rem .35rem 1.6rem;line-height:1.2}
+.gt-name{font-size:.86rem;font-weight:500;overflow-wrap:anywhere}
+.gt-date{font-size:.72rem;color:var(--mute);font-variant-numeric:tabular-nums}
+.gt-bar{position:absolute;top:50%;height:14px;margin-top:-7px;border-radius:7px;background:linear-gradient(90deg,color-mix(in srgb,var(--gc) 70%,transparent),var(--gc));box-shadow:0 2px 8px color-mix(in srgb,var(--gc) 35%,transparent);z-index:2;transition:height .12s,margin .12s}
+.gt-bar.now{border-top-right-radius:2px;border-bottom-right-radius:2px;background:linear-gradient(90deg,color-mix(in srgb,var(--gc) 70%,transparent),var(--gc) 85%,color-mix(in srgb,var(--gc) 30%,transparent))}
+.gt-row:hover .gt-bar,.gt-row:focus-visible .gt-bar{height:20px;margin-top:-10px}
+.gt-row .gt-track{align-self:stretch;min-height:42px}
+.tl-cap{margin:.4rem 0 1.6rem!important;font-size:.85rem!important}
+@container (max-width:560px){
+  .gt-head,.gt-row{grid-template-columns:minmax(0,48%) minmax(0,1fr)}
+  .gt-lcol{padding-left:.9rem}
+  .gy b{font-size:.68rem;left:3px}
+  .gt-today em{display:none}
+}
