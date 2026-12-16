@@ -111,18 +111,18 @@ body.page-mode .win-body{overflow:visible}
 body.page-mode .lights{visibility:hidden}
 
 /* ===== small screens: home screen + full-screen apps ===== */
-@media (max-width:760px){
-  .menubar .menus,#clock{display:none}
-  .menubar .right button span{display:none}
-  .desk-icons{left:12px;right:12px;bottom:auto;top:calc(var(--menu-h) + 16px);grid-auto-flow:row;grid-template-columns:repeat(4,1fr);grid-template-rows:none;grid-auto-columns:auto;direction:ltr}
-  .desk-icon{width:auto}
-  body:not(.page-mode) .win{left:0!important;top:var(--menu-h)!important;width:100%!important;height:calc(100% - var(--menu-h) - 84px)!important;max-height:none;border-radius:0;resize:none;outline:0}
-  .win-body{padding:20px 18px 28px}
-  .dock{bottom:8px}.dock-inner{gap:4px;padding:5px 6px}
-  .dock-item{width:42px;height:42px}
-  .dock-item .tipl{display:none}
-  .dock .ext{display:none}
-}
+/* phone layout (html.phone is set by device detection) */
+html.phone .menubar .menus,html.phone #clock{display:none}
+html.phone .menubar .right button span{display:none}
+html.phone .desk-icons{left:12px;right:12px;bottom:auto;top:calc(var(--menu-h) + 16px);grid-auto-flow:row;grid-template-columns:repeat(4,1fr);grid-template-rows:none;grid-auto-columns:auto;direction:ltr}
+html.phone .desk-icon{width:auto}
+html.phone body:not(.page-mode) .win{left:0!important;top:var(--menu-h)!important;width:100%!important;height:calc(100% - var(--menu-h) - 84px)!important;max-height:none;border-radius:0;resize:none;outline:0}
+html.phone .win-body{padding:20px 18px 28px}
+html.phone .dock{bottom:8px}
+html.phone .dock-inner{gap:4px;padding:5px 6px}
+html.phone .dock-item{width:42px;height:42px}
+html.phone .dock-item .tipl{display:none}
+html.phone .dock .ext{display:none}
 @media (prefers-reduced-motion:reduce){.win,.dock-item{transition:none}.win.is-opening{animation:none}.live{animation:none}}
 
 /* ===== window content ===== */
@@ -309,11 +309,9 @@ h3{font-family:var(--display);letter-spacing:-.01em}
 .desk-icons{grid-template-rows:repeat(auto-fill,146px)!important;grid-auto-columns:124px!important}
 .desk-icon{width:124px!important}
 .desk-icon .lbl{-webkit-line-clamp:unset!important;display:block!important;overflow:visible!important;background:rgba(10,14,28,.35);border-radius:5px;padding:2px 6px}
-@media (max-height:820px) and (min-width:761px){
-  .desk-icons{grid-template-rows:repeat(auto-fill,120px)!important;grid-auto-columns:108px!important;gap:4px 6px;top:calc(var(--menu-h) + 10px)}
-  .desk-icon{width:108px!important;gap:4px;font-size:11px}
-  .desk-icon .thumb{width:46px;height:46px}
-}
+@media (max-height:820px){html:not(.phone) .desk-icons{grid-template-rows:repeat(auto-fill,120px)!important;grid-auto-columns:108px!important;gap:4px 6px;top:calc(var(--menu-h) + 10px)}
+html:not(.phone) .desk-icon{width:108px!important;gap:4px;font-size:11px}
+html:not(.phone) .desk-icon .thumb{width:46px;height:46px}}
 
 /* ===== Experience timeline: gantt rows ===== */
 .tl{padding:0!important;margin:0 0 .5rem;border:1px solid var(--line);border-radius:14px;background:var(--bg2);overflow:hidden!important}
@@ -358,3 +356,36 @@ h3{font-family:var(--display);letter-spacing:-.01em}
 .honors-card p{margin:0;font:700 1.1rem var(--display)}
 .degrees{align-items:stretch!important}
 .diploma .dip-stats{margin-top:auto}
+
+/* ===== back button (phones only) ===== */
+.win-back{display:none}
+/* ===== phones: scrolling home screen with About card, full-screen app sheets ===== */
+/* phone layout (html.phone is set by device detection) */
+html.phone body:not(.page-mode) #desktop{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;
+    padding:calc(var(--menu-h) + 14px) 14px calc(96px + env(safe-area-inset-bottom))}
+html.phone body:not(.page-mode) #wallpaper,html.phone body:not(.page-mode) .menubar{position:fixed}
+html.phone body:not(.page-mode) main{display:contents}
+html.phone body:not(.page-mode) .win[data-app="about"]{order:1;position:relative!important;left:auto!important;top:auto!important;width:auto!important;height:auto!important;max-height:none!important;
+    flex:none;border-radius:22px;outline:1px solid var(--win-edge);transform:none!important;opacity:1!important;z-index:1!important;animation:none}
+html.phone body:not(.page-mode) .win[data-app="about"] .win-bar{display:none}
+html.phone body:not(.page-mode) .win[data-app="about"] .win-body{overflow:visible;padding:22px 20px 24px}
+html.phone .about h1{font-size:2.6rem}
+html.phone body:not(.page-mode) .desk-icons{order:2;position:static;inset:auto;margin:20px 0 0;grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-template-rows:none!important;grid-auto-flow:row;grid-auto-columns:auto!important;gap:16px 6px;direction:ltr}
+html.phone body:not(.page-mode) .desk-icon{width:auto!important;font-size:11px;padding:4px 2px}
+html.phone body:not(.page-mode) .desk-icon .thumb{width:60px;height:60px;border-radius:14px}
+html.phone body:not(.page-mode) .win:not([data-app="about"]){position:fixed;left:0!important;top:var(--menu-h)!important;width:100%!important;
+    height:calc(100% - var(--menu-h) - 78px - env(safe-area-inset-bottom))!important;border-radius:18px 18px 0 0}
+html.phone body:not(.page-mode) .win .lights{display:none}
+html.phone body:not(.page-mode) .win-back{display:inline-flex;align-items:center;gap:2px;position:relative;z-index:1;height:30px;padding:0 10px 0 4px;margin-left:-6px;border:0;border-radius:8px;background:none;color:var(--glow);font:600 15px var(--chrome);cursor:pointer}
+html.phone .win-back svg{width:18px;height:18px}
+html.phone .win-bar{height:48px}
+html.phone .win-title{font-size:15px}
+html.phone .dock{position:fixed;bottom:calc(8px + env(safe-area-inset-bottom))}
+html.phone .menubar .me{font-size:14px}
+html.phone .menubar .right button{padding:.4rem .55rem}
+html.phone .menubar .right svg{width:17px;height:17px}
+html.phone .filters,html.phone .seg{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+html.phone .filters button,html.phone .seg button{flex:none}
+html.phone .seg .out-toggle{margin-left:0}
+html.phone .tip{max-width:12rem}
+@media (max-width:980px){html:not(.phone) #clock{display:none}}
