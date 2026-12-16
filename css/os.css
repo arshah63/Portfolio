@@ -344,3 +344,13 @@ h3{font-family:var(--display);letter-spacing:-.01em}
   .gy b{font-size:.68rem;left:3px}
   .gt-today em{display:none}
 }
+
+/* about lead line, education v2 */
+.about .intro-lead{margin:0 0 .5rem;font:600 1.12rem/1.35 var(--body);color:var(--ink)}
+.dip-stats{grid-template-columns:auto!important}
+.honors-card{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:1rem;padding:1rem 1.3rem;border-radius:14px;background:radial-gradient(120% 140% at 0% 50%,color-mix(in srgb,var(--gold) 18%,transparent),transparent 60%),var(--bg2);border:1px solid color-mix(in srgb,var(--gold) 45%,var(--line))}
+.honors-card .medals{display:flex;gap:6px;margin:0}
+.honors-card .medals svg{width:28px;height:35px}
+.honors-card p{margin:0;font:700 1.1rem var(--display)}
+.degrees{align-items:stretch!important}
+.diploma .dip-stats{margin-top:auto}
