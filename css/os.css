@@ -309,7 +309,11 @@ h3{font-family:var(--display);letter-spacing:-.01em}
 .desk-icons{grid-template-rows:repeat(auto-fill,146px)!important;grid-auto-columns:124px!important}
 .desk-icon{width:124px!important}
 .desk-icon .lbl{-webkit-line-clamp:unset!important;display:block!important;overflow:visible!important;background:rgba(10,14,28,.35);border-radius:5px;padding:2px 6px}
-@media (max-width:1179px) and (min-width:761px){.desk-icons{display:none}}
+@media (max-height:820px) and (min-width:761px){
+  .desk-icons{grid-template-rows:repeat(auto-fill,120px)!important;grid-auto-columns:108px!important;gap:4px 6px;top:calc(var(--menu-h) + 10px)}
+  .desk-icon{width:108px!important;gap:4px;font-size:11px}
+  .desk-icon .thumb{width:46px;height:46px}
+}
 
 /* ===== Experience timeline: gantt rows ===== */
 .tl{padding:0!important;margin:0 0 .5rem;border:1px solid var(--line);border-radius:14px;background:var(--bg2);overflow:hidden!important}
