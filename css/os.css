@@ -267,13 +267,23 @@ h3{font-family:var(--display);letter-spacing:-.01em}
 .leg h3{margin:0;font-size:.95rem!important;line-height:1.25}
 .leg .note{margin:.1rem 0 0;font-size:.8rem;color:var(--mute)}
 .leg[aria-pressed="true"]{border-color:var(--fc);background:color-mix(in srgb,var(--fc) 14%,var(--bg2))}
-@container (max-width:640px){
-  .ptable{grid-template-columns:repeat(6,minmax(0,1fr))}
-  .ptable>*{grid-area:auto!important}
-  .pt-key{grid-column:1/-1!important}
-  .pt-rowlab,.ptable::after{display:none}
-  .pt-legend{grid-template-columns:1fr 1fr}
-}
+/* the table keeps its periodic shape at every width; tiles and type scale with the window */
+.ptable{--g:clamp(2px,.7cqi,5px)}
+.el{padding:clamp(2px,.6cqi,5px);border-radius:clamp(3px,.8cqi,6px);border-width:clamp(1px,.2cqi,1.5px)}
+.el-s{font-size:clamp(.62rem,2.5cqi,1.25rem)}
+.el-n{font-size:clamp(.45rem,1.15cqi,.6rem)}
+.el-name{font-size:clamp(.4rem,1.05cqi,.55rem);min-height:0}
+.pt-rowlab{font-size:clamp(.5rem,1.35cqi,.72rem)}
+.pt-key{gap:clamp(.4rem,2cqi,1rem);padding:clamp(3px,.8cqi,6px) clamp(5px,1.4cqi,10px)}
+.key-el{width:clamp(40px,10cqi,78px);height:auto;aspect-ratio:1/1.08;padding:clamp(3px,.8cqi,6px) clamp(4px,1cqi,8px)}
+.key-el .el-s{font-size:clamp(1rem,4.2cqi,2.1rem)}
+.key-el .el-n{font-size:clamp(.5rem,1.3cqi,.75rem)}
+.key-name{font-size:clamp(.85rem,2.6cqi,1.25rem)}
+.key-fam{font-size:clamp(.7rem,1.7cqi,.9rem)}
+.el:hover,.el:focus-visible{transform:scale(1.15)}
+@container (max-width:600px){.el-name{display:none}.el{justify-content:center;gap:2px}.el-n{align-self:flex-start}}
+@container (max-width:430px){.el-n{display:none}.pt-rowlab::after{content:""}.pt-legend{grid-template-columns:1fr 1fr}}
+@container (max-width:640px){.pt-legend{grid-template-columns:1fr 1fr}}
 
 /* ===== Education: diplomas ===== */
 .win[data-app="education"]{--gold:#d9a521;--rib:#2f6fd6}
