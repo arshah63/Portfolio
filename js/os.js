@@ -111,14 +111,29 @@
   wpBtn.addEventListener('click',function(){Wallpaper.set(Wallpaper.get()==='film'?'lattice':'film');wpLabel()});wpLabel();
 
   var pageBtn=document.getElementById('page-toggle');
+  var saved=null;
+  function snapshot(){
+    return Object.keys(wins).filter(function(k){return !wins[k].hidden}).map(function(k){var w=wins[k];
+      return {app:k,l:w.style.left,t:w.style.top,w:w.style.width,h:w.style.height,z:+w.style.zIndex||0,min:w.classList.contains('is-min'),zoom:w.classList.contains('is-zoomed')}});
+  }
+  function restore(list){
+    list.sort(function(a,b){return a.z-b.z}).forEach(function(s){var w=wins[s.app];
+      w.hidden=false;w.style.left=s.l;w.style.top=s.t;w.style.width=s.w;w.style.height=s.h;
+      w.classList.toggle('is-zoomed',s.zoom);if(dockBtns[s.app])dockBtns[s.app].classList.add('is-open');
+      if(s.min)w.classList.add('is-min');else front(w)});
+    clampAll();
+  }
   function setPage(on){
+    var was=body.classList.contains('page-mode');
+    if(on&&!was)saved=snapshot();
     body.classList.toggle('page-mode',on);pageBtn.setAttribute('aria-pressed',on);pageBtn.querySelector('span').textContent=on?'Desktop view':'View as page';
     try{localStorage.setItem('page',on?'1':'')}catch(e){}
-    if(on)Object.keys(wins).forEach(function(k){wins[k].hidden=false;wins[k].classList.remove('is-min','is-zoomed');if(dockBtns[k])dockBtns[k].classList.add('is-open')});
+    if(on)Object.keys(wins).forEach(function(k){wins[k].hidden=false;if(dockBtns[k])dockBtns[k].classList.add('is-open')});
     else{
-      scrollTo(0,0);cascade=0;
-      Object.keys(wins).forEach(function(k){close(wins[k])});
-      firstView();
+      scrollTo(0,0);
+      Object.keys(wins).forEach(function(k){wins[k].hidden=true;if(dockBtns[k])dockBtns[k].classList.remove('is-open','is-front')});
+      if(saved)restore(saved);
+      saved=null;setURL(null,'',location.pathname);
     }
     dispatchEvent(new Event('os:layout'));
   }
