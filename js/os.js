@@ -27,7 +27,7 @@
   function place(w){
     var g=rectFor(w.dataset.app);
     w.style.left=Math.round(g.x)+'px';w.style.top=Math.round(g.y)+'px';w.style.width=Math.round(g.w)+'px';w.style.height=g.h?Math.round(g.h)+'px':'';
-    w.style.maxHeight=region().h+'px';
+    w.style.maxHeight=small.matches?'':region().h+'px';
   }
   function clampAll(){
     if(body.classList.contains('page-mode')||small.matches)return;var R=region();
